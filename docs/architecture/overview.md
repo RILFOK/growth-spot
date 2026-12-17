@@ -6,9 +6,15 @@ Keep the first release as one Next.js application. Add files when a feature exis
 
 The route group `(public)` has no URL segment. The root layout in `src/app/(public)/[lang]/` sets the document language. Only `ru` and `en` are generated. The home pages share one template and use the alias `@/*` for `src/*`. The app uses trailing slashes. Review slash handling before introducing APIs or webhooks that cannot follow redirects.
 
-The supplied homepage links to `#top`, `#services`, `#projects`, `#approach`, `#process`, `#about`, `#faq` and `#contacts`. Only `#top` and `#contacts` exist in this starter. Restore each navigation link with its section.
+The homepage has sections `#top`, `#services`, `#projects`, `#approach`, `#process`, `#about`, `#faq` and `#contacts`. Server components render localized markup. The browser modules under `src/features/home/` initialize the interactive controls once per document. Language changes and legal links use full navigation. Preserve this lifecycle or implement listener and animation cleanup before switching to client-side routing.
 
-The six legal destinations under `/legal/` are `offer`, `privacy`, `consent`, `payment`, `cookies` and `requisites`. None is implemented here. Both reference versions have matching document data and different presentation. Confirm the approved version, language paths and compatibility with existing URLs before adding routes. Replace the prototype's relative HTML backlink with the corresponding localized home link. Keep draft documents out of the public app and repository.
+The localized legal index at `/{lang}/legal/` includes `offer`, `privacy`, `consent`, `payment`, `cookies` and `requisites`. Legacy paths under `/legal/` redirect to the Russian version. The v3 reader translates its interface while retaining the original Russian legal text. The loader filters by slug and draft status and passes only the selected document's entries to the browser. Review archived editions before public deployment. Content displayed on these pages is visible to visitors even when the source files are ignored by Git.
+
+## Requests
+
+The form posts to `/api/public/contact/` only when SMTP is configured. The handler checks submission origin, both consents, contact format, field lengths, attachment count, sizes, extensions and file signatures. Attachments are held in memory during the request. They never enter a public download directory. File signatures cannot establish that an attachment is safe to open.
+
+The UI accepts up to five files of 25 MiB each. For email the server also caps total raw attachments at 15 MiB by default. Configure `SMTP_MAX_TOTAL_MIB` within the provider limit, allowing for MIME encoding. The API limits concurrent submissions and request volume per process. Configure per-client limits and request body limits at the trusted proxy before exposing the endpoint publicly.
 
 ## Placement as the site grows
 
