@@ -1,0 +1,69 @@
+# Dependencies and package-manager state
+node_modules/
+.npmrc
+/.vercel/
+/.pnp.*
+/.yarn/cache/
+/.yarn/unplugged/
+/.yarn/build-state.yml
+/.yarn/install-state.gz
+
+# Next.js and build output
+/.next/
+/out/
+/build/
+/dist/
+/.turbo/
+/coverage/
+*.tsbuildinfo
+/next-env.d.ts
+
+# Environment files: commit only the safe template
+.env
+.env.*
+*.env
+!/.env.example
+
+# Local user data, uploads, exports, and database copies
+/uploads/
+/storage/
+/private/
+/data/
+/backups/
+/dumps/
+/public/uploads/
+/attachments/
+/secrets/
+Growth-Spot-*.html
+*.sql
+!/prisma/migrations/*/migration.sql
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+
+# Logs and local runtime state
+*.log
+*.log.*
+/tmp/
+/temp/
+
+# Private keys and local certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/*
+!/.vscode/extensions.json

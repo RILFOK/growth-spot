@@ -1,0 +1,30 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-canvas: #070709;
+  --color-panel: #0f1014;
+  --color-ink: #f8fafc;
+  --color-secondary: #94a3b8;
+  --color-accent: #ef4444;
+  --color-rule: rgb(248 250 252 / 8%);
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.hero-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgb(248 250 252 / 2.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(248 250 252 / 2.5%) 1px, transparent 1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
